@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View All Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <h1>Quara</h1>
+     <%for(post of posts){%>
+     <div class="post">
+        <h2 class="user">@<%=post.username%></h2>
+        <p class="content"><%=post.content%></p>
+        <div class="dis">
+        <a href="http://localhost:3000/posts/<%=post.id%>">Show you Post</a> 
+        <a href="http://localhost:3000/posts/<%=post.id%>/edit">Edit</a> 
+        <form method="post" action="/posts/<%=post.id%>?_method=delete">
+            <button type="submit">Delete Post</button>
+        </form>
+        </div>
+     </div>
+      <%}%>
+      <br><br>
+     <a href="http://localhost:3000/posts/new">Creat a New Post</a>
+</body>
+</html>
